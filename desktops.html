@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<head>
+  <title>Desktop Store</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #6b7280;
+      color: white;
+      margin: 0;
+      padding: 0;
+    }
+    header {
+      background: #1a1a1a;
+      padding: 15px 30px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    header h1 {
+      color: white;
+      margin: 0;
+    }
+    header .cart {
+      background:rgb(134, 130, 123);
+      padding: 8px 15px;
+      border-radius: 5px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+    header .cart:hover {
+      background-color: orange;
+    }
+    .container {
+      display: flex;
+    }
+    .sidebar {
+      width: 220px;
+      background: #6b7280;
+      padding: 20px;
+      border: 2px solid black;
+    }
+    .sidebar h3 {
+      margin-bottom: 10px;
+    }
+    .sidebar ul {
+      list-style: none;
+      padding: 0;
+    }
+    .sidebar ul li {
+      padding: 8px 0;
+      cursor: pointer;
+      color: white;
+    }
+    .sidebar ul li:hover {
+      color: orange;
+    }
+    .products {
+      flex: 1;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      gap: 20px;
+      padding: 20px;
+    }
+    .card {
+      background: #1c1c1c;
+      border: 1px solid #333;
+      border-radius: 8px;
+      padding: 15px;
+      text-align: center;
+      transition: transform 0.2s;
+    }
+    .card:hover {
+      transform: scale(1.03);
+    }
+    .card img {
+      width: 100%;
+      height: 150px;
+      object-fit: cover;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+    .price {
+      color: orange;
+      font-size: 18px;
+      margin: 10px 0;
+    }
+    .status {
+      color: lightgreen;
+      font-size: 14px;
+      margin-bottom: 10px;
+    }
+    button {
+      background: rgb(134, 130, 123);
+      border: none;
+      padding: 10px 15px;
+      cursor: pointer;
+      color: white;
+      font-weight: bold;
+      border-radius: 5px;
+      transition: background 0.2s;
+    }
+    button:hover {
+      background: darkorange;
+    }
+    #details {
+      display: none;
+      margin: 20px;
+      padding: 20px;
+      border: 1px solid #333;
+      border-radius: 8px;
+      background: #f9f9f9;
+      color: black;
+    }
+    #details h3 {
+      margin-top: 0;
+      color: darkorange;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>DESKTOPS</h1>
+    <div class="cart">🛒 Cart (<span id="cart-count">0</span>)</div>
+  </header>
+
+  <div class="container">
+    <aside class="sidebar">
+      <h3>Categories</h3>
+      <ul>
+        <li onclick="filterCategory('All')">All</li>
+        <li onclick="filterCategory('Dell')">Dell</li>
+        <li onclick="filterCategory('HP')">HP</li>
+        <li onclick="filterCategory('Lenovo')">Lenovo</li>
+        <li onclick="filterCategory('Asus')">Asus</li>
+        <li onclick="filterCategory('MSI')">MSI</li>
+        <li onclick="filterCategory('Acer')">Acer</li>
+      </ul>
+    </aside>
+
+    <main class="products" id="product-list"></main>
+  </div>
+
+  <div id="details">
+    <h3 id="details-title">Specifications</h3>
+    <ul id="spec-list"></ul>
+  </div>
+
+  <script>
+    // Load existing cart
+    let cart = JSON.parse(localStorage.getItem("cart")) || [];
+    updateCartCount();
+
+    const products = [
+      {brand:"Dell", name:"Dell Optiplex 7090", price:"295,000 LKR", img:"images/Dell Optiplex 7090.jpg", specs:["Intel Core i7 10th Gen","16GB RAM","512GB SSD","Windows 11 Pro","Warranty: 3 Years"]},
+      {brand:"Dell", name:"Dell XPS Desktop", price:"420,000 LKR", img:"images/Dell XPS Desktop.jpg", specs:["Intel Core i9","32GB RAM","1TB SSD","NVIDIA RTX 4070","Warranty: 3 Years"]},
+      {brand:"HP", name:"HP Pavilion Gaming", price:"255,000 LKR", img:"images/HP Pavilion Gaming.jpg", specs:["AMD Ryzen 7","16GB RAM","512GB SSD","RTX 3060","Warranty: 3 Years"]},
+      {brand:"HP", name:"HP EliteDesk 800", price:"310,000 LKR", img:"images/HP EliteDesk 800.jpg", specs:["Intel Core i5 12th Gen","16GB RAM","512GB SSD","Windows 11","Warranty: 3 Years"]},
+      {brand:"Lenovo", name:"Lenovo ThinkCentre M90", price:"275,000 LKR", img:"images/LENOVO-THINKCENTRE-M910S-i5-16GB.jpg", specs:["Intel Core i5","8GB RAM","256GB SSD","Windows 11 Pro","Warranty: 3 Years"]},
+      {brand:"Lenovo", name:"Lenovo Legion T5", price:"385,000 LKR", img:"images/asus-rog-strix-assembled-desktop.jpg", specs:["AMD Ryzen 7","16GB RAM","512GB SSD","RTX 3070","Warranty: 3 Years"]},
+      {brand:"Asus", name:"Asus ROG Strix G15", price:"450,000 LKR", img:"images/asus-rog-strix-assembled-desktop.jpg", specs:["AMD Ryzen 9","32GB RAM","1TB SSD","RTX 4080","Warranty: 3 Years"]},
+      {brand:"Asus", name:"Asus ExpertCenter D7", price:"230,000 LKR", img:"images/main.jpg", specs:["Intel Core i5","16GB RAM","512GB SSD","Windows 11","Warranty: 3 Years"]},
+      {brand:"MSI", name:"MSI Aegis RS", price:"520,000 LKR", img:"images/images.jpg", specs:["Intel Core i9 13th Gen","32GB RAM","1TB SSD","RTX 4080","Warranty: 3 Years"]},
+      {brand:"MSI", name:"MSI Codex R", price:"310,000 LKR", img:"images/images (1).jpg", specs:["Intel Core i7","16GB RAM","512GB SSD","RTX 3060","Warranty: 3 Years"]},
+      {brand:"Acer", name:"Acer Predator Orion 3000", price:"375,000 LKR", img:"images/81lMjtMiVVL._UF1000,1000_QL80_.jpg", specs:["Intel Core i7","16GB RAM","1TB SSD","RTX 3070","Warranty: 3 Years"]},
+      {brand:"Acer", name:"Acer Aspire TC", price:"190,000 LKR", img:"images/31SK0N66TzL._UL500_.jpg", specs:["Intel Core i5","8GB RAM","512GB SSD","Windows 11 Home","Warranty: 3 Years"]}
+    ];
+
+    function renderProducts() {
+      const productList = document.getElementById("product-list");
+      productList.innerHTML = "";
+      products.forEach((p, i) => {
+        let card = `
+          <div class="card" data-brand="${p.brand}">
+            <img src="${p.img}" alt="${p.name}" onclick="showDetails(${i})">
+            <h3>${p.name}</h3>
+            <p class="price">${p.price}</p>
+            <p class="status">In Stock</p>
+            <button onclick="addToCart(${i})">Add to Cart</button>
+          </div>
+        `;
+        productList.innerHTML += card;
+      });
+    }
+    renderProducts();
+
+    function addToCart(index) {
+      const product = products[index];
+      cart.push(product);
+      localStorage.setItem("cart", JSON.stringify(cart));
+      updateCartCount();
+      alert(product.name + " added to cart!");
+    }
+
+    function updateCartCount() {
+      document.getElementById("cart-count").innerText = cart.length;
+    }
+
+    function showDetails(index) {
+      const details = document.getElementById("details");
+      const specList = document.getElementById("spec-list");
+      const title = document.getElementById("details-title");
+      specList.innerHTML = "";
+      const product = products[index];
+      title.innerText = product.name + " - Specifications";
+      product.specs.forEach(spec => {
+        let li = document.createElement("li");
+        li.textContent = spec;
+        specList.appendChild(li);
+      });
+      details.style.display = "block";
+      details.scrollIntoView({ behavior: "smooth" });
+    }
+
+    function filterCategory(category) {
+      let cards = document.querySelectorAll(".card");
+      cards.forEach(card => {
+        if (category === "All" || card.dataset.brand === category) {
+          card.style.display = "block";
+        } else {
+          card.style.display = "none";
+        }
+      });
+    }
+
+    
+    document.querySelector(".cart").addEventListener("click", () => {
+      window.location.href = "cart.html";
+    });
+  </script>
+
+</body>
+</html>

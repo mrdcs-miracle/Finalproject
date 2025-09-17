@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Visa / Mastercard Payment</title>
+  <style>
+    body { font-family: Arial, sans-serif; background: #f4f4f4; margin:0; padding:0; }
+    .container { max-width: 500px; margin: 50px auto; background: #fff; padding: 20px; border-radius: 8px;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.2); }
+    h2 { margin-bottom: 15px; }
+    input { width: 100%; padding: 12px; margin: 8px 0; border: 1px solid #ccc; border-radius: 5px; }
+    button { width: 100%; padding: 12px; background: #007bff; border: none; color: #fff; font-size: 16px; border-radius: 5px; cursor: pointer; }
+    button:hover { background: #0056b3; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>Visa / Mastercard Payment</h2>
+    <input type="text" placeholder="Card Number">
+    <input type="text" placeholder="Cardholder Name">
+    <input type="text" placeholder="Expiry Date (MM/YY)">
+    <input type="text" placeholder="CVV">
+    <button onclick="confirmPayment()">Pay Now</button>
+  </div>
+
+  <script>
+    function confirmPayment() {
+      alert("✅ Payment successful with Visa/Mastercard!");
+      localStorage.removeItem("cart");
+      window.location.href = "homepage.html";
+    }
+  </script>
+</body>
+</html>

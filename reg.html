@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register Form</title>
+    <link rel="stylesheet" href="reg.css">
+    <script defer src="reg.js"></script>
+</head>
+<body>
+    <div class="container">
+        <!-- left box -->
+         <div class="left_b">
+            <div class="text">
+                <h1 class="wel_c">WELCOME</h1>
+            </div>
+            <div class="text">
+                <h1 class="wel_c">TO</h1>
+            </div>
+            <div class="text">
+                <h1 class="wel_c">OUR SITE</h1>
+            </div>
+         </div>
+        <!-- right box -->
+        <div class="right_b">
+            <div class="head"><h1 id="reg">Register</h1></div>
+
+            <form action="/includes/regprocess.php" method="post">
+
+                <div class="input_form">
+                    <label for="username">Username </label> <br>
+                    <input type="text" name="username" id="username" placeholder="Enter your username" class="user" required>
+                    <span id="usernameerror"  class="errormsg"></span>
+                </div>
+
+                <div class="input_form">
+                    <label for="contact">Contact </label> <br>
+                    <input type="tel" name="contact" id="contact" placeholder="Enter your contact number" class="user" required>
+                    <span id="contacterro"  class="errormsg"></span>
+                </div>
+
+                <div class="input_form">
+                    <label for="email">Email </label> <br>
+                    <input type="text" name="email" id="email" placeholder="Enter your email" class="user" required>
+                    <span id="emailerror"  class="errormsg"></span>
+                </div>
+
+                <div class="input_form">
+                    <label for="password">Password</label> <br>
+                    <input type="password" name="password" id="password" placeholder="Enter your password" class="user" required>
+                    <span id="passerror"  class="errormsg"></span>
+                </div>
+
+                <div class="btn">
+                    <button type="submit" id="reg-btn">Register</button>
+                </div>
+
+                <p id="log">Already have an account ?</p>
+
+                <div class="btn">
+                    <button type="button" id="log-btn" onclick="window.location.href='log.html'">Login</button>
+                </div>
+
+            </form>
+
+        </div>
+    </div>
+    
+</body>
+</html>

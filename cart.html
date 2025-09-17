@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Shopping Cart</title>
+  <style>
+    body { font-family: Arial, sans-serif; background: #f4f4f4; margin:0; padding:0; }
+    header { background: #1a1a1a; padding: 15px; color: white; text-align: center; }
+    .container { max-width: 900px; margin: 30px auto; background: #fff; padding: 20px; border-radius: 8px;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.2); }
+    h2 { margin-bottom: 15px; }
+    table { width: 100%; border-collapse: collapse; margin-bottom: 20px; }
+    th, td { padding: 12px; text-align: center; border-bottom: 1px solid #ddd; }
+    th { background: #333; color: white; }
+    td img { width: 60px; height: 60px; object-fit: contain; }
+    .total { text-align: right; font-size: 18px; font-weight: bold; margin: 20px 0; }
+    select, button { padding: 10px; margin-top: 10px; border-radius: 5px; border: 1px solid #ccc; }
+    select { width: 100%; font-size: 16px; }
+    button { background: #007bff; color: white; font-size: 16px; border: none; cursor: pointer; }
+    button:hover { background: #0056b3; }
+    .remove-btn { background: crimson; color: white; border: none; padding: 6px 10px; border-radius: 5px; cursor: pointer; }
+    .remove-btn:hover { background: darkred; }
+    .qty-input { width: 50px; text-align: center; }
+    .actions { display: flex; gap: 10px; }
+    .continue-btn { background: #28a745; }
+    .continue-btn:hover { background: #1e7e34; }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>🛒 Your Cart</h1>
+  </header>
+
+  <div class="container">
+    <h2>Cart Items</h2>
+    <table id="cart-table">
+      <thead>
+        <tr>
+          <th>Image</th>
+          <th>Product</th>
+          <th>Price (LKR)</th>
+          <th>Quantity</th>
+          <th>Subtotal</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+
+    <div class="total">Total: <span id="total-price">0</span> LKR</div>
+
+    <h2>Select Payment Method</h2>
+    <select id="payment-method">
+      <option value="visa">💳 Visa / Mastercard</option>
+      <option value="paypal">🟡 PayPal</option>
+      <option value="cod">🚚 Cash on Delivery</option>
+    </select>
+
+    <div class="actions">
+      <button class="continue-btn" onclick="window.location.href='monitors.html'">⬅️ Continue Shopping</button>
+      <button onclick="checkout()">Proceed to Payment</button>
+    </div>
+  </div>
+
+  <script>
+    // Load cart from localStorage
+    let cart = JSON.parse(localStorage.getItem("cart")) || [];
+    const cartTable = document.querySelector("#cart-table tbody");
+    const totalPriceEl = document.getElementById("total-price");
+
+    function renderCart() {
+      cartTable.innerHTML = "";
+      let total = 0;
+
+      cart.forEach((item, index) => {
+        let price = parseInt(item.price.replace(/[^0-9]/g, "")) || 0;
+        let subtotal = price * (item.qty || 1);
+        total += subtotal;
+
+        let row = document.createElement("tr");
+        row.innerHTML = `
+          <td><img src="${item.img}" alt="${item.name}"></td>
+          <td>${item.name}</td>
+          <td>${price.toLocaleString()}</td>
+          <td>
+            <input type="number" min="1" value="${item.qty || 1}" class="qty-input" 
+              onchange="updateQuantity(${index}, this.value)">
+          </td>
+          <td>${subtotal.toLocaleString()}</td>
+          <td><button class="remove-btn" onclick="removeItem(${index})">Remove</button></td>
+        `;
+        cartTable.appendChild(row);
+      });
+
+      totalPriceEl.innerText = total.toLocaleString();
+      localStorage.setItem("cart", JSON.stringify(cart)); // save updates
+    }
+
+    function updateQuantity(index, qty) {
+      qty = parseInt(qty);
+      if (qty < 1) qty = 1;
+      cart[index].qty = qty;
+      renderCart();
+    }
+
+    function removeItem(index) {
+      cart.splice(index, 1);
+      renderCart();
+    }
+
+    function checkout() {
+      const method = document.getElementById("payment-method").value;
+      if (cart.length === 0) {
+        alert("Your cart is empty!");
+        return;
+      }
+      if (method === "visa") {
+        window.location.href = "visa.html";
+      } else if (method === "paypal") {
+        window.location.href = "paypal.html";
+      } else {
+        window.location.href = "cod.html";
+      }
+    }
+
+    renderCart();
+  </script>
+
+</body>
+</html>

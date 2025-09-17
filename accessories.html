@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<head>
+  <title>Accessories Store</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #6b7280;
+      color: white;
+      margin: 0;
+      padding: 0;
+    }
+    header {
+      background: #1a1a1a;
+      padding: 15px 30px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    header h1 {
+      color: white;
+      margin: 0;
+    }
+    header .cart {
+      background: rgb(134, 130, 123);
+      padding: 8px 15px;
+      border-radius: 5px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+    header .cart:hover{
+      background-color: orange;
+    }
+    .container {
+      display: flex;
+    }
+    .sidebar {
+      width: 220px;
+      background: #6b7280;
+      padding: 20px;
+      border: 2px solid black;
+    }
+    .sidebar h3 {
+      margin-bottom: 10px;
+    }
+    .sidebar ul {
+      list-style: none;
+      padding: 0;
+    }
+    .sidebar ul li {
+      padding: 8px 0;
+      cursor: pointer;
+      color: white;
+    }
+    .sidebar ul li:hover {
+      color: orange;
+    }
+    .products {
+      flex: 1;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      gap: 20px;
+      padding: 20px;
+    }
+    .card {
+      background: #1c1c1c;
+      border: 1px solid #333;
+      border-radius: 8px;
+      padding: 15px;
+      text-align: center;
+      transition: transform 0.2s;
+    }
+    .card:hover {
+      transform: scale(1.03);
+    }
+    .card img {
+      width: 100%;
+      height: 150px;
+      object-fit: cover;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+    .price {
+      color: orange;
+      font-size: 18px;
+      margin: 10px 0;
+    }
+    .status {
+      color: lightgreen;
+      font-size: 14px;
+      margin-bottom: 10px;
+    }
+    button {
+      background: rgb(134, 130, 123);
+      border: none;
+      padding: 10px 15px;
+      cursor: pointer;
+      color: white;
+      font-weight: bold;
+      border-radius: 5px;
+      transition: background 0.2s;
+    }
+    button:hover {
+      background: darkorange;
+    }
+    #details {
+      display: none;
+      margin: 20px;
+      padding: 20px;
+      border: 1px solid #333;
+      border-radius: 8px;
+      background: #f9f9f9;
+      color: black;
+    }
+    #details h3 {
+      margin-top: 0;
+      color: darkorange;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>ACCESSORIES</h1>
+    <div class="cart" onclick="window.location.href='cart.html'">
+      🛒 Cart (<span id="cart-count">0</span>)
+    </div>
+  </header>
+
+  <div class="container">
+    <aside class="sidebar">
+      <h3>Categories</h3>
+      <ul>
+        <li onclick="filterCategory('All')">All</li>
+        <li onclick="filterCategory('Mouse')">Mouse</li>
+        <li onclick="filterCategory('Keyboard')">Keyboard</li>
+        <li onclick="filterCategory('Headset')">Headset</li>
+        <li onclick="filterCategory('Webcam')">Webcam</li>
+        <li onclick="filterCategory('Cooling')">Cooling</li>
+        <li onclick="filterCategory('Storage')">Storage</li>
+        <li onclick="filterCategory('UPS')">UPS</li>
+      </ul>
+    </aside>
+
+    <main class="products" id="product-list"></main>
+  </div>
+
+  <div id="details">
+    <h3 id="details-title">Specifications</h3>
+    <ul id="spec-list"></ul>
+  </div>
+
+  <script>
+    // Load cart from localStorage
+    let cart = JSON.parse(localStorage.getItem("cart")) || [];
+    document.getElementById("cart-count").innerText = cart.length;
+
+    const products = [
+      {brand:"Mouse", name:"Logitech G102 LightSync", price:"7,500 LKR", img:"images/images (2).jpg", specs:[
+        "Gaming Mouse","RGB Lighting","8000 DPI","6 Programmable Buttons"
+      ]},
+      {brand:"Mouse", name:"Razer DeathAdder V2", price:"18,000 LKR", img:"images/razer-deathadder-v2-x-hyperspeed-ogimage_1200x630.jpg", specs:[
+        "Gaming Mouse","20,000 DPI Optical Sensor","8 Buttons","Chroma RGB"
+      ]},
+      {brand:"Keyboard", name:"Logitech K380 Wireless", price:"12,500 LKR", img:"images/61ofDumIFGL._UF1000,1000_QL80_.jpg", specs:[
+        "Wireless Bluetooth Keyboard","Multi-Device Support","Compact Design"
+      ]},
+      {brand:"Keyboard", name:"Redragon K552 Mechanical", price:"14,500 LKR", img:"images/71lQnVCMmXL._UF894,1000_QL80_.jpg", specs:[
+        "Mechanical Gaming Keyboard","RGB Backlit","87 Keys","Blue Switches"
+      ]},
+      {brand:"Headset", name:"HyperX Cloud II", price:"24,000 LKR", img:"images/71R47a0011L._UF350,350_QL80_.jpg", specs:[
+        "Gaming Headset","7.1 Surround Sound","Detachable Mic","Memory Foam Ear Pads"
+      ]},
+      {brand:"Headset", name:"Razer Kraken X", price:"11,500 LKR", img:"images/fdef69a7c3c801eef8590847f2c780c9-hi.jpg", specs:[
+        "Ultra-Light Gaming Headset","7.1 Surround","Bendable Mic","40mm Drivers"
+      ]},
+      {brand:"Webcam", name:"Logitech C920 HD Pro", price:"19,500 LKR", img:"images/618OOLVI-dL.jpg", specs:[
+        "1080p Full HD","Stereo Microphones","Auto Light Correction","USB Plug & Play"
+      ]},
+      {brand:"Webcam", name:"Razer Kiyo", price:"22,500 LKR", img:"images/71zTLsSWngL.jpg", specs:[
+        "1080p 30fps / 720p 60fps","Ring Light","Adjustable Brightness","USB"
+      ]},
+      {brand:"Cooling", name:"Cooler Master Notepal X3", price:"9,500 LKR", img:"images/images (3).jpg", specs:[
+        "Laptop Cooling Pad","200mm Blue LED Fan","Ergonomic Design"
+      ]},
+      {brand:"Storage", name:"Seagate 2TB External HDD", price:"21,000 LKR", img:"images/14968831.jpg", specs:[
+        "Portable Hard Drive","USB 3.0","2TB Capacity","Plug and Play"
+      ]},
+      {brand:"Storage", name:"Samsung T7 Portable SSD 1TB", price:"42,000 LKR", img:"images/images (4).jpg", specs:[
+        "External SSD","1TB Capacity","USB 3.2 Gen 2","Read Speed up to 1050MB/s"
+      ]},
+      {brand:"UPS", name:"APC 650VA UPS", price:"28,000 LKR", img:"images/images (5).jpg", specs:[
+        "650VA / 360W","Battery Backup & Surge Protection","4 Outlets","Automatic Voltage Regulation"
+      ]},
+      {brand:"UPS", name:"Eaton 1100VA UPS", price:"46,000 LKR", img:"images/Eaton-1100i.jpg", specs:[
+        "1100VA / 660W","Line Interactive","LCD Display","Automatic Voltage Regulation"
+      ]}
+    ];
+
+    function renderProducts() {
+      const productList = document.getElementById("product-list");
+      productList.innerHTML = "";
+      products.forEach((p, i) => {
+        let card = `
+          <div class="card" data-brand="${p.brand}">
+            <img src="${p.img}" alt="${p.name}" onclick="showDetails(${i})">
+            <h3>${p.name}</h3>
+            <p class="price">${p.price}</p>
+            <p class="status">In Stock</p>
+            <button onclick="addToCart(${i})">Add to Cart</button>
+          </div>
+        `;
+        productList.innerHTML += card;
+      });
+    }
+
+    renderProducts();
+
+    function addToCart(index) {
+      const product = products[index];
+      cart.push(product);
+      localStorage.setItem("cart", JSON.stringify(cart));
+      document.getElementById("cart-count").innerText = cart.length;
+      alert(product.name + " added to cart!");
+    }
+
+    function showDetails(index) {
+      const details = document.getElementById("details");
+      const specList = document.getElementById("spec-list");
+      const title = document.getElementById("details-title");
+      specList.innerHTML = "";
+      const product = products[index];
+      title.innerText = product.name + " - Specifications";
+      product.specs.forEach(spec => {
+        let li = document.createElement("li");
+        li.textContent = spec;
+        specList.appendChild(li);
+      });
+      details.style.display = "block";
+      details.scrollIntoView({ behavior: "smooth" });
+    }
+
+    function filterCategory(category) {
+      let cards = document.querySelectorAll(".card");
+      cards.forEach(card => {
+        if (category === "All" || card.dataset.brand === category) {
+          card.style.display = "block";
+        } else {
+          card.style.display = "none";
+        }
+      });
+    }
+  </script>
+
+</body>
+</html>
+

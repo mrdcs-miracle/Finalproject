@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Cash on Delivery</title>
+  <style>
+    body { font-family: Arial, sans-serif; background: #f4f4f4; margin:0; padding:0; }
+    .container { max-width: 500px; margin: 50px auto; background: #fff; padding: 20px; border-radius: 8px;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.2); text-align: center; }
+    h2 { margin-bottom: 15px; }
+    p { font-size: 16px; margin: 10px 0; }
+    button { width: 100%; padding: 12px; background: #28a745; border: none; color: #fff; font-size: 16px; border-radius: 5px; cursor: pointer; }
+    button:hover { background: #218838; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>Cash on Delivery</h2>
+    <p>Your order has been placed successfully.</p>
+    <p>Pay at delivery.</p>
+    <button onclick="finishOrder()">OK</button>
+  </div>
+
+  <script>
+    function finishOrder() {
+      alert("✅ Order confirmed with Cash on Delivery!");
+      localStorage.removeItem("cart");
+      window.location.href = "homepage.html";
+    }
+  </script>
+</body>
+</html>

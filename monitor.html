@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Monitor Store</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #6b7280;
+      color: white;
+      margin: 0;
+      padding: 0;
+    }
+    header {
+      background: #1a1a1a;
+      padding: 15px 30px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    header h1 {
+      color: rgb(255, 255, 255);
+      margin: 0;
+    }
+    header .cart {
+      background: rgb(134, 130, 123);
+      padding: 8px 15px;
+      border-radius: 5px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+    header .cart:hover {
+      background-color: orange;
+    }
+    .container {
+      display: flex;
+    }
+    .sidebar {
+      width: 220px;
+      background: #6b7280;
+      padding: 20px;
+      border: 2px solid black;
+    }
+    .sidebar h3 {
+      color: rgb(255, 255, 255);
+      margin-bottom: 10px;
+    }
+    .sidebar ul {
+      list-style: none;
+      padding: 0;
+    }
+    .sidebar ul li {
+      padding: 8px 0;
+      cursor: pointer;
+      color: #ffffff;
+    }
+    .sidebar ul li:hover {
+      color: orange;
+    }
+    .products {
+      flex: 1;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      gap: 20px;
+      padding: 20px;
+    }
+    .card {
+      background: #1c1c1c;
+      border: 1px solid #333;
+      border-radius: 8px;
+      padding: 15px;
+      text-align: center;
+      transition: transform 0.2s;
+    }
+    .card:hover {
+      transform: scale(1.03);
+    }
+    .card img {
+      width: 100%;
+      height: 150px;
+      object-fit: cover;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+    .price {
+      color: orange;
+      font-size: 18px;
+      margin: 10px 0;
+    }
+    .status {
+      color: lightgreen;
+      font-size: 14px;
+      margin-bottom: 10px;
+    }
+    button {
+      background: rgb(134, 130, 123);
+      border: none;
+      padding: 10px 15px;
+      cursor: pointer;
+      color: white;
+      font-weight: bold;
+      border-radius: 5px;
+      transition: background 0.2s;
+    }
+    button:hover {
+      background: darkorange;
+    }
+    #details {
+      display: none;
+      margin: 20px;
+      padding: 20px;
+      border: 1px solid #333;
+      border-radius: 8px;
+      background: #f9f9f9;
+      color: black;
+    }
+    #details h3 {
+      margin-top: 0;
+      color: darkorange;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>MONITORS</h1>
+    <div class="cart">🛒 Cart (<span id="cart-count">0</span>)</div>
+  </header>
+
+  <div class="container">
+    <aside class="sidebar">
+      <h3>Categories</h3>
+      <ul>
+        <li onclick="filterCategory('All')">All</li>
+        <li onclick="filterCategory('Dell')">Dell</li>
+        <li onclick="filterCategory('ViewSonic')">ViewSonic</li>
+        <li onclick="filterCategory('HP')">HP</li>
+        <li onclick="filterCategory('Lenovo')">Lenovo</li>
+        <li onclick="filterCategory('MSI')">MSI</li>
+        <li onclick="filterCategory('Asus')">Asus</li>
+      </ul>
+    </aside>
+
+    <main class="products" id="product-list">
+    </main>
+  </div>
+
+  <div id="details">
+    <h3 id="details-title">Specifications</h3>
+    <ul id="spec-list"></ul>
+  </div>
+
+  <script>
+    // Load existing cart from localStorage
+    let cart = JSON.parse(localStorage.getItem("cart")) || [];
+    updateCartCount();
+
+    const products = [
+      // Dell
+      {brand:"Dell", name:"Dell PRO 34\" P3424WE", price:"277,000 LKR", img:"https://i0.wp.com/tecroot.lk/wp-content/uploads/2024/02/34-Curved-USB-C-Hub-Monitor-%E2%80%93-P3424WE.webp", specs:[
+        "Warranty: 3 Years","Display: LED-backlit LCD","Size: 34\" Curved","Resolution: 3440 x 1440","USB-C: 90W PD",
+      ]},
+      {brand:"Dell", name:"Dell UltraSharp 38\"", price:"549,000 LKR", img:"https://images.shopcdn.co.uk/fd/99/fd99550070f1b13551985da69798fd44/512x512/webp/resize?quality=80&compression=80", specs:[
+        "Warranty: 3 Years","Size: 38\" Curved","Resolution: 3840 x 1600","Panel: IPS","Connectivity: HDMI, DP, USB-C"
+      ]},
+      {brand:"Dell", name:"Dell UltraSharp 34\"", price:"419,000 LKR", img:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQKMhfs43asCaV9jA9ZGdxtnlBvNY7flhqxEA&s", specs:[
+        "Warranty: 3 Years","Size: 34\"","Resolution: 3440 x 1440","Panel: IPS","Ports: HDMI, DP, USB-C"
+      ]},
+      // ViewSonic
+      {brand:"ViewSonic", name:"Viewsonic VX2758A-2K-PRO-3 27” 240Hz Fast IPS Gaming Monitor", price:"165,000 LKR", img:"https://www.laptop.lk/wp-content/uploads/2025/01/ViewSonic-VX2758A-2K-PRO-3-Gaming-Monitor-03.jpg", specs:[
+        "Warranty: 3 Years","Size: 32\"","Resolution: 3840 x 2160 (4K UHD)","Panel: IPS","Slim bezel design"
+      ]},
+      {brand:"ViewSonic", name:"ViewSonic VX3219-2K-PRO-2 32” 2K 165Hz Gaming Monitor", price:"115,000 LKR", img:"https://www.laptop.lk/wp-content/uploads/2024/07/ViewSonic-32-VX3219-2K-PRO-2-Gaming-Monitor-05.jpg", specs:[
+        "Warranty: 3 Years","Size: 27\"","Resolution: 2560 x 1440","Refresh Rate: 165Hz","NVIDIA G-Sync"
+      ]},
+      // HP
+      {brand:"HP", name:"HP OMEN 34", price:"173,000 LKR", img:"https://www.laptop.lk/wp-content/uploads/2024/07/HP-OMEN-34c-WQHD-34%E2%80%B3-Gaming-Monitor-04.jpg", specs:[
+        "Warranty: 3 Years","Size: 34\"","Resolution: 1920 x 1080","Panel: IPS","Ergonomic stand"
+      ]},
+      // Lenovo
+      {brand:"Lenovo", name:"Lenovo Legion 45", price:"160,000 LKR", img:"https://m.media-amazon.com/images/I/41blMzOYdjL.jpg_BO30,255,255,255_UF900,850_SR1910,1000,0,C_QL100_.jpg", specs:[
+        "Warranty: 3 Years","Size: 27\"","Resolution: 2560 x 1440","USB-C Docking","Color calibrated"
+      ]},
+      {brand:"Lenovo", name:"LENOVO D19-10 18.5", price:"260,000 LKR", img:"https://ishop.lk/asset/img/product/item_img_31051.png", specs:[
+        "Warranty: 3 Years","Size: 34\" Curved","Resolution: 3440 x 1440","Panel: IPS","USB-C: 75W PD"
+      ]},
+      // MSI
+      {brand:"MSI", name:"MSI Optix MAG342CQR", price:"215,000 LKR", img:"https://www.buyitdirect.ie/Images/9S6-3DB64H-070_1_Supersize.jpg?v=3", specs:[
+        "Warranty: 3 Years","Size: 34\" Curved","Resolution: 3440 x 1440","Refresh Rate: 144Hz","AMD FreeSync"
+      ]},
+      // Asus
+      {brand:"Asus", name:"Asus ProArt PA32UC", price:"450,000 LKR", img:"https://www.gamestreet.lk/images/products/6302.jpg", specs:[
+        "Warranty: 3 Years","Size: 32\"","Resolution: 3840 x 2160 (4K HDR)","Panel: IPS","Color Accuracy: ΔE < 2"
+      ]},
+    ];
+
+    function renderProducts() {
+      const productList = document.getElementById("product-list");
+      productList.innerHTML = "";
+      products.forEach((p, i) => {
+        let card = `
+          <div class="card" data-brand="${p.brand}">
+            <img src="${p.img}" alt="${p.name}" onclick="showDetails(${i})">
+            <h3>${p.name}</h3>
+            <p class="price">${p.price}</p>
+            <p class="status">In Stock</p>
+            <button onclick="addToCart(${i})">Add to Cart</button>
+          </div>
+        `;
+        productList.innerHTML += card;
+      });
+    }
+
+    renderProducts();
+
+    function addToCart(index) {
+      const product = products[index];
+      cart.push(product);
+      localStorage.setItem("cart", JSON.stringify(cart));
+      updateCartCount();
+      alert(product.name + " added to cart!");
+    }
+
+    function updateCartCount() {
+      document.getElementById("cart-count").innerText = cart.length;
+    }
+
+    function showDetails(index) {
+      const details = document.getElementById("details");
+      const specList = document.getElementById("spec-list");
+      const title = document.getElementById("details-title");
+      specList.innerHTML = "";
+      const product = products[index];
+      title.innerText = product.name + " - Specifications";
+      product.specs.forEach(spec => {
+        let li = document.createElement("li");
+        li.textContent = spec;
+        specList.appendChild(li);
+      });
+      details.style.display = "block";
+      details.scrollIntoView({ behavior: "smooth" });
+    }
+
+    function filterCategory(category) {
+      let cards = document.querySelectorAll(".card");
+      cards.forEach(card => {
+        if (category === "All" || card.dataset.brand === category) {
+          card.style.display = "block";
+        } else {
+          card.style.display = "none";
+        }
+      });
+    }
+
+    // Cart button → go to cart.html
+    document.querySelector(".cart").addEventListener("click", () => {
+      window.location.href = "cart.html";
+    });
+  </script>
+
+</body>
+</html>

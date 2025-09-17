@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Panel</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f4f4;
+            margin: 0;
+            padding: 20px;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: #fff;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+        }
+        h1, h2 { color: #333; }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 20px;
+        }
+        th, td {
+            padding: 12px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+        th {
+            background: #333;
+            color: white;
+        }
+        button {
+            padding: 8px 12px;
+            background: #007bff;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            margin: 2px;
+        }
+        button:hover { background: #0056b3; }
+        .delete-btn { background: crimson; }
+        .delete-btn:hover { background: darkred; }
+        form { margin-bottom: 20px; }
+        input, select, textarea {
+            width: 100%;
+            padding: 8px;
+            margin: 5px 0;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            box-sizing: border-box;
+        }
+        .tab { display: none; }
+        .tab.active { display: block; }
+        .tab-button {
+            background: #6c757d;
+            color: white;
+            padding: 10px 15px;
+            border: none;
+            cursor: pointer;
+            margin-right: 5px;
+            border-radius: 4px;
+        }
+        .tab-button.active { background: #007bff; }
+        .error { color: red; margin-bottom: 10px; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Admin Panel</h1>
+        <p>Welcome, <?php echo htmlspecialchars($_SESSION['username'] ?? 'Admin'); ?> | <a href="logout.php">Logout</a></p>
+        
+        <?php if (isset($error)): ?>
+            <p class="error"><?php echo htmlspecialchars($error); ?></p>
+        <?php endif; ?>
+        
+        <div class="tabs">
+            <button class="tab-button active" onclick="openTab(event,'users')">User Management</button>
+            <button class="tab-button" onclick="openTab(event,'products')">Product Management</button>
+        </div>
+        
+        <div id="users" class="tab active">
+            <h2>User Management</h2>
+            <h3>Add New User</h3>
+            <form method="POST">
+                <input type="hidden" name="action" value="add_user">
+                <input type="text" name="new_username" placeholder="Username" required>
+                <input type="password" name="new_password" placeholder="Password" required>
+                <select name="new_role" required>
+                    <option value="">Select Role</option>
+                    <option value="user">User</option>
+                    <option value="moderator">Moderator</option>
+                    <option value="admin">Admin</option>
+                </select>
+                <button type="submit">Add User</button>
+            </form>
+            
+            <h3>Users List</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Username</th>
+                        <th>Role</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <?php if (!empty($users_result)): ?>
+                        <?php while ($user = $users_result->fetch_assoc()): ?>
+                        <tr>
+                            <td><?php echo htmlspecialchars($user['id']); ?></td>
+                            <td><?php echo htmlspecialchars($user['username']); ?></td>
+                            <td>
+                                <form method="POST" style="display: inline;">
+                                    <input type="hidden" name="action" value="update_role">
+                                    <input type="hidden" name="user_id" value="<?php echo htmlspecialchars($user['id']); ?>">
+                                    <select name="new_role" onchange="this.form.submit()">
+                                        <option value="user" <?php echo $user['role'] == 'user' ? 'selected' : ''; ?>>User</option>
+                                        <option value="moderator" <?php echo $user['role'] == 'moderator' ? 'selected' : ''; ?>>Moderator</option>
+                                        <option value="admin" <?php echo $user['role'] == 'admin' ? 'selected' : ''; ?>>Admin</option>
+                                    </select>
+                                </form>
+                            </td>
+                            <td>
+                                <form method="POST" style="display: inline;" onsubmit="return confirm('Delete user?')">
+                                    <input type="hidden" name="action" value="delete_user">
+                                    <input type="hidden" name="user_id" value="<?php echo htmlspecialchars($user['id']); ?>">
+                                    <button type="submit" class="delete-btn">Delete</button>
+                                </form>
+                            </td>
+                        </tr>
+                        <?php endwhile; ?>
+                    <?php else: ?>
+                        <tr><td colspan="4">No users found</td></tr>
+                    <?php endif; ?>
+                </tbody>
+            </table>
+        </div>
+        
+        <div id="products" class="tab">
+            <h2>Product Management</h2>
+            <h3>Add New Product</h3>
+            <form method="POST" enctype="multipart/form-data">
+                <input type="hidden" name="product_action" value="add_product">
+                <input type="text" name="name" placeholder="Product Name" required>
+                <input type="text" name="price" placeholder="Price (e.g., 295000)" required>
+                <input type="file" name="image" accept="image/*" required>
+                <input type="text" name="brand" placeholder="Brand" required>
+                <select name="type" required>
+                    <option value="">Select Type</option>
+                    <option value="desktops">Desktops</option>
+                    <option value="laptops">Laptops</option>
+                    <option value="monitors">Monitors</option>
+                    <option value="accessories">Accessories</option>
+                    <option value="software">Software</option>
+                </select>
+                <textarea name="specs" placeholder="Specs (one per line, e.g., Intel Core i7&#10;16GB RAM)" rows="5" required></textarea>
+                <button type="submit">Add Product</button>
+            </form>
+            
+            <h3>Products List</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Name</th>
+                        <th>Price</th>
+                        <th>Image</th>
+                        <th>Brand</th>
+                        <th>Type</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <?php if (!empty($products_result)): ?>
+                        <?php while ($product = $products_result->fetch_assoc()): ?>
+                        <tr>
+                            <td><?php echo htmlspecialchars($product['id']); ?></td>
+                            <td><?php echo htmlspecialchars($product['name']); ?></td>
+                            <td><?php echo htmlspecialchars($product['price']); ?></td>
+                            <td><img src="<?php echo htmlspecialchars($product['image']); ?>" alt="<?php echo htmlspecialchars($product['name']); ?>" style="width: 60px; height: 60px; object-fit: contain;"></td>
+                            <td><?php echo htmlspecialchars($product['brand']); ?></td>
+                            <td><?php echo htmlspecialchars(ucfirst($product['type'])); ?></td>
+                            <td>
+                                <form method="POST" style="display: inline;" onsubmit="return confirm('Delete product?')">
+                                    <input type="hidden" name="product_action" value="delete_product">
+                                    <input type="hidden" name="product_id" value="<?php echo htmlspecialchars($product['id']); ?>">
+                                    <button type="submit" class="delete-btn">Delete</button>
+                                </form>
+                            </td>
+                        </tr>
+                        <?php endwhile; ?>
+                    <?php else: ?>
+                        <tr><td colspan="7">No products found</td></tr>
+                    <?php endif; ?>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <script>
+        function openTab(evt, tabName) {
+            var tabs = document.getElementsByClassName("tab");
+            for (var i = 0; i < tabs.length; i++) {
+                tabs[i].classList.remove("active");
+            }
+            document.getElementById(tabName).classList.add("active");
+            
+            var buttons = document.getElementsByClassName("tab-button");
+            for (var i = 0; i < buttons.length; i++) {
+                buttons[i].classList.remove("active");
+            }
+            evt.target.classList.add("active");
+        }
+    </script>
+</body>
+</html>

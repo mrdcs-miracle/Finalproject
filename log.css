@@ -1,0 +1,227 @@
+@import url('https://fonts.googleapis.com/css2?family=Bungee&family=Josefin+Sans:ital,wght@0,100..700;1,100..700&family=Michroma&family=Montserrat:ital,wght@0,100..900;1,100..900&family=Roboto+Mono:ital,wght@0,100..700;1,100..700&display=swap');
+*{
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+body{
+    background-image: url("/IMG/Modern\ Minimalist\ Home\ Office.png");
+    background-size: cover;
+    background-position: center;
+}
+.container{
+    /* border: 1px solid rgb(255, 0, 0); */
+    padding: 10px;
+    margin: 10px;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    /* position: relative; */
+}
+.form{
+    margin: 20px;
+    margin-top: 5px;
+    width: 100%;
+    max-width: 450px;
+    background: rgba(255, 255, 255, 0.05);
+
+}
+.head{
+    text-align: center;
+    /* border: 1px solid rgb(255, 0, 0); */
+    margin: 5px;
+    position: absolute;
+    top: 60px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 95%;
+}
+.head h1{
+    font-family: 'Pacifico', cursive;
+    font-size: 50px;
+    color: #a17a5c;
+    text-shadow: 2px 2px 4px #000000;
+}
+.u_input{
+    /* border: 1px solid rgb(255, 187, 0); */
+    margin-top: 10px;
+    padding: 10px;
+    margin: 10px 0;
+    width: 100%;
+}
+label{
+    font-size: 20px;
+    font-weight: 600;
+    font-family: "Josefin Sans", sans-serif;
+    position: relative;
+    color: #ccbaa6;
+    display: block;
+}
+label::before{
+    content: "";
+    display: block;
+    width: 100%;
+    background: #6c4d49;    
+    height: 2px;
+    position: absolute;
+    top: 100%;
+}
+input.user {
+    width: 100%;
+    padding: 10px 12px;
+    border: 2px solid #000000; /* purple border */
+    border-radius: 8px;
+    font-size: 30px;
+    margin: 10px 0;
+    font-family: "Roboto Mono", monospace;
+    background-color: transparent;
+    color: #ffffff;
+    font-weight: 1000;
+    transition: all 0.3s ease;
+}
+input.user::placeholder {
+    color: #aaa; /* lighter placeholder text */
+    font-weight: 500;
+}
+
+.errormsg{
+    font-family:'Times New Roman', Times, serif;
+    color: #ffffff;
+    font-size: 14px;
+    display: block;
+}
+
+.btn{
+    /* border: 1px solid rgb(0, 255, 0); */
+    margin: 10px;
+    display: flex;
+    justify-content: center;
+    margin-top: 20px;
+    /* border: 1px solid black; */
+    padding: 10px;
+}
+#log-btn{
+    padding:10px 20px;
+    font-size: 16px;
+    min-width: 100px;  
+    z-index: 1;  
+    position: relative;
+    overflow: hidden;
+    color: white;
+    background-color: #aaa;
+    filter: drop-shadow(0 4px 6px rgba(255, 255, 255, 0.3));
+    border-radius: 10px;
+    font-family: "Michroma", sans-serif;
+    font-weight: 400;
+    border: 2px solid #090040;
+    transition: all 0.3s ease;
+}
+#log-btn::before{
+    content: "";
+    position: absolute;   
+    background: #a17a5c;
+    height: 150px;
+    width: 200px;
+    top: 100%;
+    left: 100%;
+    transition: all 0.7s;
+    border-radius: 50%;   
+    z-index: -1;
+}
+#log-btn:hover::before{
+    top: -30px;
+    left: -30px;
+}
+#log-btn:active{
+    transform: scale(0.98);
+}
+#log-btn:hover{
+    cursor: pointer;
+    filter: drop-shadow(0 6px 12px rgba(161, 122, 92, 0.6));
+}
+.user{
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    transition: box-shadow 0.3s ease;    
+}
+.user:focus{
+    outline: 2px solid #a17a5c;   
+    transform: scale(1.02); 
+}
+.user:hover{
+    box-shadow: 0 10px 10px rgba(0, 0, 0, 0.2);
+}
+
+.text-1{
+    text-align: center;
+    /* border: 1px solid black; */
+    padding: 5px;
+    font-family: "Michroma", sans-serif;
+}
+
+#reg-btn{
+    padding:10px 20px;
+    font-size: 16px;
+    min-width: 100px;  
+    z-index: 1;  
+    position: relative;
+    overflow: hidden;
+    color: white;
+    background-color: #aaa;
+    filter: drop-shadow(0 4px 6px rgba(255, 255, 255, 0.3));
+    border-radius: 10px;
+    font-family: "Michroma", sans-serif;
+    font-weight: 400;
+    border: 2px solid #090040;
+    transition: all 0.3s ease;
+}
+
+
+/* tablet devices */
+@media (max-width: 768px) {
+    .head h1 {
+        font-size: 2.5rem;
+    }
+    input.user, .password-box input {
+        font-size: 0.95rem;
+        padding: 10px;
+    }
+    #log-btn {
+        padding: 10px 20px;
+        font-size: 0.95rem;
+    }
+    .text-1{
+        font-size: .7rem;
+    }
+    #reg-btn{
+        padding: 10px 20px;
+        font-size: 0.95rem;
+    }
+}
+
+/* mobile devices */
+@media (max-width: 480px) {
+    .form {
+        margin: 10px;
+        padding: 15px;
+    }
+    .head h1 {
+        font-size: 2rem;
+    }
+    input.user, .password-box input {
+        font-size: 0.9rem;
+        padding: 8px;
+    }
+    #log-btn {
+        padding: 8px 16px;
+        font-size: 0.9rem;
+    }
+    #reg-btn{
+        padding: 8px 16px;
+        font-size: 0.9rem;
+    }
+}
+
+
+
+

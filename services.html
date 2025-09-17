@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Services - Monitor Store</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #6b7280;
+      color: white;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+    header {
+      background: #1a1a1a;
+      padding: 15px 30px;
+      text-align: center;
+    }
+    header h1 {
+      margin: 0;
+      color: #facc15;
+    }
+    .container {
+      padding: 30px;
+      flex: 1; 
+    }
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+    }
+    .service-card {
+      background: #374151;
+      border-radius: 12px;
+      padding: 20px;
+      text-align: center;
+      transition: transform 0.3s ease, background 0.3s ease;
+      cursor: pointer;
+    }
+    .service-card:hover {
+      transform: translateY(-8px);
+      background: #4b5563;
+    }
+    .service-card h3 {
+      margin: 15px 0 10px;
+      font-size: 20px;
+      color: #facc15;
+    }
+    .service-card p {
+      font-size: 14px;
+      color: #e5e7eb;
+    }
+    footer {
+      text-align: center;
+      background: #1a1a1a;
+      padding: 15px;
+      font-size: 14px;
+      color: #9ca3af;
+      margin-top: auto; 
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Our Services</h1>
+  </header>
+
+  <div class="container">
+    <div class="services-grid">
+      <div class="service-card">
+        <h3>PC Repair</h3>
+        <p>Fast and reliable desktop & laptop repairs.</p>
+      </div>
+      <div class="service-card">
+        <h3>Data Recovery</h3>
+        <p>Recover lost files, photos, and documents.</p>
+      </div>
+      <div class="service-card">
+        <h3>Software Installation</h3>
+        <p>Get any software installed and configured properly.</p>
+      </div>
+      <div class="service-card">
+        <h3>Virus Removal</h3>
+        <p>Protect your system from malware & viruses.</p>
+      </div>
+      <div class="service-card">
+        <h3>Custom PC Builds</h3>
+        <p>We build PCs tailored to your needs.</p>
+      </div>
+      <div class="service-card">
+        <h3>Networking Setup</h3>
+        <p>Home & office Wi-Fi and LAN setup.</p>
+      </div>
+      <div class="service-card">
+        <h3>Cloud Backup</h3>
+        <p>Secure cloud backup solutions for your data.</p>
+      </div>
+      <div class="service-card">
+        <h3>Hardware Upgrade</h3>
+        <p>Upgrade RAM, SSD, GPU & more for better performance.</p>
+      </div>
+      <div class="service-card">
+        <h3>IT Consultation</h3>
+        <p>Professional advice for your tech needs.</p>
+      </div>
+      <div class="service-card">
+        <h3>System Optimization</h3>
+        <p>Boost speed & performance of your computer.</p>
+      </div>
+      <div class="service-card">
+        <h3>Printer Setup</h3>
+        <p>Printer installation & troubleshooting services.</p>
+      </div>
+      <div class="service-card">
+        <h3>Email Setup</h3>
+        <p>Configure Gmail, Outlook & business emails.</p>
+      </div>
+      <div class="service-card">
+        <h3>Website Hosting</h3>
+        <p>Affordable hosting solutions for businesses.</p>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    &copy; 2025 ByteBuild Company | All Rights Reserved
+  </footer>
+</body>
+</html>
+
